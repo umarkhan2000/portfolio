@@ -111,10 +111,16 @@
     .cm  { color: var(--muted); font-style: italic; }
     .num { color: var(--orange); }
 
+    #slot-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
     #hero-slot {
       display: inline-block;
       min-width: 140px;
       transition: opacity 0.25s ease;
+      cursor: pointer;
     }
     #hero-slot a {
       color: var(--green);
@@ -122,6 +128,42 @@
       cursor: pointer;
     }
     #hero-slot a:hover { color: var(--teal); }
+
+    #slot-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.3rem 0;
+      min-width: 155px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.15s ease, visibility 0.15s ease;
+      z-index: 50;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      pointer-events: none;
+    }
+    #slot-wrap:hover #slot-dropdown {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .slot-opt {
+      display: block;
+      padding: 0.38rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--green);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.1s, color 0.1s;
+      text-align: center;
+    }
+    .slot-opt:hover  { background: var(--teal-dim); color: var(--teal); }
+    .slot-opt.active { color: var(--teal); }
 
     .cursor {
       display: inline-block;
@@ -135,20 +177,18 @@
     @keyframes blink { 50% { opacity: 0; } }
 
     .hero-name {
-      font-family: var(--heading);
-      font-size: clamp(2.8rem, 8vw, 5.5rem);
-      font-weight: 700;
-      letter-spacing: -1.5px;
-      margin-bottom: 0.75rem;
-      background: linear-gradient(135deg, var(--text) 50%, var(--teal) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-family: var(--mono);
+      font-size: clamp(0.85rem, 1.6vw, 1rem);
+      color: var(--muted);
+      font-style: italic;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.75rem;
     }
+    .hero-name::before { content: '-- '; color: var(--muted); }
 
     .hero-role {
       font-family: var(--mono);
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       color: var(--muted);
       margin-bottom: 2.5rem;
       letter-spacing: 0.3px;
@@ -483,8 +523,8 @@
 
 <!-- ── HERO ────────────────────────────────────────── -->
 <section id="hero">
+  <p class="hero-name">Umar Khan</p>
   <div class="hero-sql" id="hero-sql"></div>
-  <h1 class="hero-name">Umar Khan</h1>
   <p class="hero-role">
     <span class="accent">data engineer</span>
     <span style="margin:0 0.5rem;color:var(--border)">·</span>
@@ -756,30 +796,42 @@ const CONFIG = {
 
 
 // ════════════════════════════════════════════════════════════
-//  HERO: SQL TYPEWRITER + CYCLING SLOT
+//  HERO: SQL TYPEWRITER + CYCLING SLOT WITH HOVER DROPDOWN
 // ════════════════════════════════════════════════════════════
 (function () {
   const container = document.getElementById('hero-sql');
   const sections  = ['about', 'experience', 'projects', 'contact'];
   let   idx       = 0;
   let   cycling   = false;
+  let   paused    = false;
 
-  const plain  = "SELECT 'about' FROM umar.khan;";
-  const styled = () => `<span class="kw">SELECT</span> <span id="hero-slot"><a class="str" href="#${sections[idx]}">'${sections[idx]}'</a></span> <span class="kw">FROM</span> <span class="id">umar</span><span class="op">.</span><span class="id">khan</span><span class="op">;</span>`;
+  function dropdownHtml() {
+    return sections.map((s, i) =>
+      `<a class="slot-opt${i === idx ? ' active' : ''}" href="#${s}">'${s}'</a>`
+    ).join('');
+  }
 
-  // Cursor always appended while typing
+  function styledHtml() {
+    return `<span class="kw">SELECT</span> ` +
+      `<span id="slot-wrap">` +
+        `<span id="hero-slot"><a class="str" href="#${sections[idx]}">'${sections[idx]}'</a></span>` +
+        `<div id="slot-dropdown">${dropdownHtml()}</div>` +
+      `</span> ` +
+      `<span class="kw">FROM</span> <span class="id">umar</span><span class="op">.</span><span class="id">khan</span><span class="op">;</span>`;
+  }
+
   let i = 0;
+  const plain = "SELECT 'about' FROM umar.khan;";
   function type() {
     if (i < plain.length) {
       container.innerHTML = escHtml(plain.slice(0, i + 1)) + '<span class="cursor"></span>';
       i++;
       setTimeout(type, i < 8 ? 90 : 48);
     } else {
-      // Fade to styled
       container.style.transition = 'opacity 0.2s';
       container.style.opacity    = '0';
       setTimeout(() => {
-        container.innerHTML = styled();
+        container.innerHTML    = styledHtml();
         container.style.opacity = '1';
         startCycle();
       }, 200);
@@ -789,15 +841,26 @@ const CONFIG = {
   function startCycle() {
     if (cycling) return;
     cycling = true;
+
+    // Pause cycling when hovering the slot wrap
+    const wrap = document.getElementById('slot-wrap');
+    if (wrap) {
+      wrap.addEventListener('mouseenter', () => { paused = true; });
+      wrap.addEventListener('mouseleave', () => { paused = false; });
+    }
+
     setInterval(() => {
+      if (paused) return;
       idx = (idx + 1) % sections.length;
-      const slot = document.getElementById('hero-slot');
+      const slot     = document.getElementById('hero-slot');
+      const dropdown = document.getElementById('slot-dropdown');
       if (!slot) return;
       slot.style.transition = 'opacity 0.22s';
       slot.style.opacity    = '0';
       setTimeout(() => {
         slot.innerHTML = `<a class="str" href="#${sections[idx]}">'${sections[idx]}'</a>`;
         slot.style.opacity = '1';
+        if (dropdown) dropdown.innerHTML = dropdownHtml();
       }, 220);
     }, 2000);
   }
