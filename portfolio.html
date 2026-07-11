@@ -187,15 +187,6 @@
     }
     .hero-name::before { content: '-- '; color: var(--muted); }
 
-    .hero-role {
-      font-family: var(--mono);
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 2.5rem;
-      letter-spacing: 0.3px;
-    }
-    .hero-role .accent { color: var(--teal); }
-
     .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
     .btn {
@@ -472,18 +463,41 @@
       border-radius: 6px;
       padding: 1rem 1.25rem;
     }
-    .cert-logo-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.65rem; }
-    .cert-logo { width: 28px; height: 28px; object-fit: contain; }
-    .cert-pmi-badge {
-      width: 28px; height: 28px;
+    .cert-logo-row { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.65rem; }
+    .cert-badge {
+      height: 30px; min-width: 30px; padding: 0 6px;
+      border-radius: 5px;
       display: flex; align-items: center; justify-content: center;
-      background: #003087; border-radius: 4px;
-      font-family: var(--heading); font-size: 0.6rem; font-weight: 700; color: white;
-      letter-spacing: 0.5px;
+      font-family: var(--heading); font-size: 0.58rem; font-weight: 700;
+      color: #fff; letter-spacing: 0.6px; flex-shrink: 0;
     }
     .cert-name { font-size: 0.88rem; font-weight: 500; margin-bottom: 0.3rem; }
     .cert-meta { font-family: var(--mono); font-size: 0.72rem; }
     .cert-issuer { color: var(--teal); }
+
+    /* ── PROJECT FILTERS ───────────────────────────────── */
+    .proj-filters {
+      display: flex; flex-wrap: wrap; gap: 0.45rem;
+      margin-bottom: 1.75rem;
+    }
+    .proj-filter {
+      font-family: var(--mono); font-size: 0.73rem;
+      padding: 0.3rem 0.85rem;
+      border: 1px solid var(--border); border-radius: 20px;
+      background: transparent; color: var(--muted);
+      cursor: pointer; transition: all 0.15s; line-height: 1;
+    }
+    .proj-filter:hover { border-color: var(--teal); color: var(--teal); }
+    .proj-filter.active { background: var(--teal-dim); color: var(--teal); border-color: var(--teal); font-weight: 500; }
+
+    /* watermark text on cards with no image */
+    .proj-card-wm {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--heading); font-size: 1.9rem; font-weight: 700;
+      color: rgba(255,255,255,0.06); white-space: nowrap;
+      pointer-events: none; user-select: none; letter-spacing: -0.5px;
+    }
 
     /* ── CONTACT ───────────────────────────────────── */
     .contact-links {
@@ -554,11 +568,6 @@
 <section id="hero">
   <p class="hero-name">Umar Khan</p>
   <div class="hero-sql" id="hero-sql"></div>
-  <p class="hero-role">
-    <span class="accent">data engineer</span>
-    <span style="margin:0 0.5rem;color:var(--border)">·</span>
-    <span class="accent">data scientist</span>
-  </p>
   <div class="hero-btns">
     <a class="btn btn-primary" href="#projects">View Projects</a>
     <a class="btn btn-outline" href="#contact">Get in Touch</a>
@@ -593,6 +602,7 @@
     <h2 class="section-title">Projects</h2>
     <div class="section-bar"></div>
 
+    <div id="proj-filters" class="proj-filters"></div>
     <div id="featured-cards" class="proj-grid"></div>
 
     <h3 style="font-family:var(--heading);font-size:1.15rem;font-weight:600;margin-bottom:1.25rem;color:var(--text);">Certifications</h3>
@@ -690,39 +700,53 @@ const CONFIG = {
   featuredProjects: [
     {
       title:    'PreBuildIQ',
-      subtitle: 'Data Pipeline & Platform Engineering',
+      subtitle: 'Pre-Development Intelligence Platform',
       tags:     ['Python', 'FastAPI', 'PostgreSQL', 'PostGIS', 'Azure', 'Playwright', 'CI/CD'],
+      cats:     ['Data Engineering'],
       link:     'https://github.com/umarkhan2000/prebuildiq-website',
-      img:      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80',
-      ga:       '#062318cc',
-      gb:       '#0a1f38cc'
+      wm:       'PreBuildIQ',
+      ga:       '#04111e',
+      gb:       '#071c3a'
     },
     {
       title:    'Urban Traffic Prediction',
-      subtitle: 'Enhanced STGCN — MSc Thesis 2025',
+      subtitle: 'Enhanced STGCN — MSc Thesis · University of York 2025',
       tags:     ['PyTorch', 'PySpark', 'torch-geometric', 'GNN', 'Python'],
+      cats:     ['Data Science', 'Research'],
       link:     'https://github.com/umarkhan2000',
       img:      'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&q=80',
-      ga:       '#180a30cc',
-      gb:       '#0a1830cc'
+      ga:       '#130820cc',
+      gb:       '#071630cc'
     },
     {
-      title:    'Fraud Detection Analysis',
-      subtitle: 'Anomaly Detection Algorithms',
+      title:    'Fraud Detection System',
+      subtitle: 'Anomaly Detection — Classification & Feature Engineering',
       tags:     ['Python', 'scikit-learn', 'LOF', 'Isolation Forest', 'Pandas'],
+      cats:     ['Data Science', 'Machine Learning'],
       link:     'https://github.com/umarkhan2000/DataScienceProjects',
       img:      'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80',
-      ga:       '#1a0f06cc',
-      gb:       '#160a28cc'
+      ga:       '#150808cc',
+      gb:       '#10061acc'
     },
     {
       title:    'Waste Classifier',
       subtitle: 'CNN — TensorFlow Image Classification',
       tags:     ['TensorFlow', 'CNN', 'Keras', 'Python', 'Computer Vision'],
+      cats:     ['Machine Learning'],
       link:     'https://github.com/umarkhan2000/Waste-Classifier',
       img:      'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800&q=80',
-      ga:       '#0a200acc',
-      gb:       '#1a280acc'
+      ga:       '#071a06cc',
+      gb:       '#102208cc'
+    },
+    {
+      title:    'Shopify Data Science Challenge',
+      subtitle: 'E-Commerce Analytics — Outlier Detection & Statistical Reasoning',
+      tags:     ['Python', 'Pandas', 'Statistics', 'EDA', 'SQL'],
+      cats:     ['Data Science'],
+      link:     'https://github.com/umarkhan2000/2021-Shopify-DataScienceIntern-Challenge',
+      img:      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80',
+      ga:       '#0d1a08cc',
+      gb:       '#1a100acc'
     }
   ],
 
@@ -998,13 +1022,32 @@ const CONFIG = {
 //  RENDER: FEATURED PROJECTS
 // ════════════════════════════════════════════════════════════
 (function () {
+  // ── build filter buttons
+  const allCats = ['All', ...new Set(CONFIG.featuredProjects.flatMap(p => p.cats))];
+  document.getElementById('proj-filters').innerHTML = allCats.map((c, i) =>
+    `<button class="proj-filter${i===0?' active':''}" data-filter="${c}">${c}</button>`
+  ).join('');
+
+  document.getElementById('proj-filters').addEventListener('click', e => {
+    const btn = e.target.closest('.proj-filter');
+    if (!btn) return;
+    document.querySelectorAll('.proj-filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('#featured-cards .proj-card').forEach(card => {
+      card.style.display = (f === 'All' || card.dataset.cats.split(',').includes(f)) ? '' : 'none';
+    });
+  });
+
+  // ── render cards
   document.getElementById('featured-cards').innerHTML = CONFIG.featuredProjects.map(p => {
     const bg = p.img
       ? `background:linear-gradient(135deg,${p.ga},${p.gb}),url('${p.img}') center/cover no-repeat;`
-      : `background:linear-gradient(135deg,${p.ga.replace('cc','')},${p.gb.replace('cc','')});`;
+      : `background:linear-gradient(135deg,${p.ga},${p.gb});`;
+    const wm = p.wm ? `<div class="proj-card-wm">${p.wm}</div>` : '';
     return `
-    <a class="proj-card" href="${p.link}" target="_blank" rel="noopener">
-      <div class="proj-card-bg" style="${bg}"></div>
+    <a class="proj-card" href="${p.link}" target="_blank" rel="noopener" data-cats="${p.cats.join(',')}">
+      <div class="proj-card-bg" style="${bg}">${wm}</div>
       <div class="proj-card-bottom">
         <div class="proj-card-title">${p.title}</div>
         <div class="proj-card-sub">${p.subtitle}</div>
@@ -1022,22 +1065,20 @@ const CONFIG = {
 //  RENDER: CERTIFICATIONS
 // ════════════════════════════════════════════════════════════
 (function () {
-  function certLogo(c) {
-    if (c.name.includes('TensorFlow'))
-      return `<img class="cert-logo" src="https://cdn.simpleicons.org/tensorflow/FF6F00" alt="TensorFlow" loading="lazy">`;
-    if (c.issuer === 'IBM')
-      return `<img class="cert-logo" src="https://cdn.simpleicons.org/ibm/006699" alt="IBM" loading="lazy">`;
-    if (c.issuer === 'Microsoft')
-      return `<img class="cert-logo" src="https://cdn.simpleicons.org/microsoftazure/0078D4" alt="Azure" loading="lazy">`;
-    if (c.issuer === 'PMI')
-      return `<span class="cert-pmi-badge">PMI</span>`;
-    return '';
+  function certBadge(c) {
+    if (c.name.includes('TensorFlow')) return `<div class="cert-badge" style="background:#E65100">TF</div>`;
+    if (c.name.includes('Azure Data Engineer')) return `<div class="cert-badge" style="background:#005BA1">DP-203</div>`;
+    if (c.name.includes('Azure Data Fund'))     return `<div class="cert-badge" style="background:#0078D4">DP-900</div>`;
+    if (c.name.includes('Azure Fund'))          return `<div class="cert-badge" style="background:#0078D4">AZ-900</div>`;
+    if (c.issuer === 'IBM')                     return `<div class="cert-badge" style="background:#1F70C1">IBM</div>`;
+    if (c.issuer === 'PMI')                     return `<div class="cert-badge" style="background:#003087">PMI</div>`;
+    return `<div class="cert-badge" style="background:var(--border)">${c.issuer.substring(0,2)}</div>`;
   }
 
   document.getElementById('cert-grid').innerHTML = CONFIG.certifications.map(c => `
     <div class="cert-card">
       <div class="cert-logo-row">
-        ${certLogo(c)}
+        ${certBadge(c)}
         <span class="cert-issuer" style="font-family:var(--mono);font-size:0.75rem;">${c.issuer}</span>
       </div>
       <div class="cert-name">${c.name}</div>
