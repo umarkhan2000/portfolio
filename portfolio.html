@@ -357,15 +357,7 @@
     }
     .tl-date { font-family: var(--mono); font-size: 0.76rem; color: var(--teal); margin-bottom: 0.35rem; }
     .tl-title { font-family: var(--heading); font-size: 1.15rem; font-weight: 600; margin-bottom: 0.15rem; }
-    .tl-company { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin-bottom: 0.9rem; }
-    .tl-bullets { list-style: none; margin-bottom: 1rem; }
-    .tl-bullets li {
-      position: relative;
-      padding-left: 1.2rem;
-      margin-bottom: 0.4rem;
-      font-size: 0.95rem;
-    }
-    .tl-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-size: 0.72rem; top: 0.22rem; }
+    .tl-company { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin-bottom: 0.6rem; }
     .tl-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .tl-tag {
       font-family: var(--mono);
@@ -376,42 +368,95 @@
       color: var(--muted);
     }
 
-    /* ── PROJECTS: FEATURED ────────────────────────── */
-    .featured-label { font-family: var(--mono); font-size: 0.77rem; color: var(--muted); font-style: italic; margin-bottom: 1.5rem; }
-    .project-card {
-      background: var(--panel2);
+    /* ── PROJECTS: IMAGE CARDS ─────────────────────── */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+    .proj-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 240px;
+      display: block;
+      text-decoration: none;
+      cursor: pointer;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2rem;
-      margin-bottom: 1.5rem;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.3s;
     }
-    .project-card:hover { border-color: rgba(79,209,197,0.4); transform: translateY(-2px); }
-
-    .pc-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.3rem; }
-    .pc-title { font-family: var(--heading); font-size: 1.15rem; font-weight: 600; }
-    .pc-year { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); border: 1px solid var(--border); border-radius: 3px; padding: 0.18rem 0.55rem; white-space: nowrap; }
-    .pc-type { font-family: var(--mono); font-size: 0.72rem; color: var(--orange); margin-bottom: 1.5rem; }
-
-    .pc-section { font-family: var(--mono); font-size: 0.71rem; color: var(--muted); font-style: italic; margin: 1.1rem 0 0.3rem; }
-    .pc-text { font-size: 0.93rem; line-height: 1.75; color: var(--text); }
-    .pc-text.muted { color: var(--muted); }
-
-    .pc-results { list-style: none; margin-top: 0.4rem; }
-    .pc-results li {
+    .proj-card:hover { border-color: var(--teal); }
+    .proj-card-bg {
+      position: absolute;
+      inset: 0;
+      transition: filter 0.4s ease, transform 0.4s ease;
+      will-change: filter;
+    }
+    .proj-card:hover .proj-card-bg {
+      filter: blur(8px) brightness(0.25);
+      transform: scale(1.08);
+    }
+    .proj-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(79,209,197,0.1) 1px, transparent 1px);
+      background-size: 22px 22px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .proj-card-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.25rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, transparent 100%);
+      z-index: 2;
+      transition: opacity 0.35s ease;
+    }
+    .proj-card:hover .proj-card-bottom { opacity: 0; }
+    .proj-card-title {
+      font-family: var(--heading);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+    .proj-card-sub {
       font-family: var(--mono);
-      font-size: 0.78rem;
-      padding: 0.3rem 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 0.6rem;
     }
-    .pc-results li:last-child { border-bottom: none; }
-    .pc-results li::before { content: '✓'; color: var(--teal); font-size: 0.68rem; flex-shrink: 0; }
-
-    .pc-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1.25rem; }
-    .pc-tag { font-family: var(--mono); font-size: 0.7rem; padding: 0.18rem 0.55rem; border: 1px solid var(--border); border-radius: 3px; color: var(--muted); }
+    .proj-card-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .proj-card-chip {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      padding: 0.12rem 0.45rem;
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      color: rgba(255,255,255,0.6);
+    }
+    .proj-card-reveal {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .proj-card:hover .proj-card-reveal { opacity: 1; }
+    .proj-card-cta {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--teal);
+      border: 1px solid var(--teal);
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      background: rgba(79,209,197,0.08);
+    }
 
     /* ── PROJECTS: CERTS ───────────────────────────── */
     .cert-grid {
@@ -541,7 +586,6 @@
 <!-- ── ABOUT ───────────────────────────────────────── -->
 <section id="about">
   <div class="section-inner">
-    <p class="section-tag">-- about Umar.Khan</p>
     <h2 class="section-title">About Me</h2>
     <div class="section-bar"></div>
     <div class="about-grid" id="about-grid"></div>
@@ -553,7 +597,6 @@
 <div class="section-alt">
   <section id="experience">
     <div class="section-inner">
-      <p class="section-tag">-- SELECT * FROM umar.experience ORDER BY start_date DESC</p>
       <h2 class="section-title">Experience</h2>
       <div class="section-bar"></div>
       <div class="timeline" id="timeline"></div>
@@ -564,18 +607,15 @@
 <!-- ── PROJECTS ────────────────────────────────────── -->
 <section id="projects">
   <div class="section-inner">
-    <p class="section-tag">-- featured_projects UNION ALL repositories</p>
     <h2 class="section-title">Projects</h2>
     <div class="section-bar"></div>
 
-    <p class="featured-label">-- featured</p>
-    <div id="featured-cards"></div>
+    <div id="featured-cards" class="proj-grid"></div>
 
-    <p class="featured-label" style="margin-top:3.5rem;">-- certifications</p>
+    <h3 style="font-family:var(--heading);font-size:1.15rem;font-weight:600;margin-bottom:1.25rem;color:var(--text);">Certifications</h3>
     <div class="cert-grid" id="cert-grid"></div>
 
-    <p class="featured-label">-- browse all repositories</p>
-    <div class="gh-query" id="gh-query"></div>
+    <h3 style="font-family:var(--heading);font-size:1.15rem;font-weight:600;margin-bottom:1.25rem;color:var(--text);">GitHub Repositories</h3>
     <div class="table-wrap">
       <table class="repo-table">
         <thead>
@@ -599,7 +639,6 @@
 <div class="section-alt">
   <section id="contact">
     <div class="section-inner">
-      <p class="section-tag">-- contact.send(message)</p>
       <h2 class="section-title">Get In Touch</h2>
       <div class="section-bar"></div>
       <div id="contact-block"></div>
@@ -636,80 +675,81 @@ const CONFIG = {
   },
 
   skills: [
-    'Python', 'SQL', 'Apache Spark', 'PyTorch', 'dbt',
-    'Tableau', 'Power BI', 'Hadoop', 'scikit-learn',
-    'torch-geometric', 'Azure', 'Git',
-    'pandas', 'numpy', 'ETL Pipelines',
-    'Graph Neural Networks', 'Statistical Modelling'
+    'Python', 'SQL', 'PySpark', 'Databricks', 'Azure Data Factory',
+    'Azure Synapse Analytics', 'Power BI', 'Tableau', 'Airflow',
+    'PyTorch', 'scikit-learn', 'TensorFlow', 'Hadoop', 'R',
+    'FastAPI', 'PostgreSQL', 'Docker', 'Azure DevOps', 'CI/CD',
+    'MLOps', 'NLP', 'LLMs', 'A/B Testing', 'Git', 'Scala'
   ],
 
   experience: [
     {
+      title:   'Data Scientist II',
+      company: 'TD Bank — Enterprise Digital Analytics',
+      period:  'Dec 2025 — Present',
+      tech:    ['Databricks', 'PySpark', 'SQL', 'Power BI', 'Azure Data Factory', 'Azure Synapse', 'MLOps']
+    },
+    {
+      title:   'Senior Business Intelligence Analyst',
+      company: 'TD Bank — Wealth',
+      period:  'Jul 2024 — Dec 2025',
+      tech:    ['Databricks', 'PySpark', 'SQL', 'Tableau', 'Azure DevOps', 'Azure Data Lake', 'Unity Catalog']
+    },
+    {
       title:   'Business Intelligence & Reporting Analyst III',
-      company: 'TD Bank',
-      period:  '2021 — Present',
-      bullets: [
-        'Automated ETL pipelines, reducing manual reporting overhead and enabling near-real-time dashboard refresh for 200+ business stakeholders',
-        'Designed and maintained Tableau dashboards tracking KPIs across multiple business lines, improving data visibility for senior leadership',
-        'Led data quality initiatives across core BI reporting infrastructure, improving reliability and audit readiness'
-      ],
-      tech: ['SQL', 'Python', 'Tableau', 'Apache Spark', 'Hadoop', 'Power BI']
+      company: 'TD Bank — Wealth',
+      period:  'Sep 2022 — Jul 2024',
+      tech:    ['PySpark', 'PowerShell', 'Hadoop', 'SQL', 'Databricks', 'Azure Synapse', 'ADF']
+    },
+    {
+      title:   'Data Science & Analytics Intern',
+      company: 'TD Bank — Canadian Personal Banking',
+      period:  'Sep 2021 — Apr 2022',
+      tech:    ['Python', 'SQL', 'scikit-learn', 'K-Means Clustering', 'Market Basket Analysis']
     }
-    // Add further experience entries above this comment
   ],
 
   featuredProjects: [
     {
-      title:  'Urban Traffic Speed Prediction via Enhanced STGCN',
-      type:   '// Research · Data Engineering · Deep Learning',
-      year:   '2025',
-      problem:
-        'Most GNN traffic models study highway sensors, leaving the 71% of congestion incidents that occur on urban arterials understudied. Existing approaches also treat data modalities in isolation — ignoring how weather conditions, road topology, and vehicle flows jointly drive congestion.',
-      architecture:
-        'Fused CityPulse IoT sensor readings (traffic + weather, Aarhus) with NYC Taxi GPS traces via an Apache Spark preprocessing pipeline with DTW temporal alignment and outlier filtering. Built a dynamic-adjacency STGCN (Spatio-Temporal Graph Convolutional Network) that re-computes its adjacency matrix each timestep based on real-time traffic correlation — addressing the static-graph limitation that causes 18–22% error spikes during peak hours.',
-      tradeoff:
-        'Dynamic adjacency adds ~15× training cost vs. static STGCN. Mitigated via attention-guided edge pruning: low-weight edges are dropped during inference, cutting compute ~60% with <2% accuracy loss.',
-      results: [
-        '46% MAE reduction over LSTM baseline — 8.65 vs 15.92 (original traffic speed units)',
-        'Best RMSE across all 5 variants at 14.62 (CNN baseline: 15.18)',
-        '3-seed reproducibility protocol across all model variants',
-        'Evaluated on two distinct urban typologies: organic-grid Aarhus + structured NYC'
-      ],
-      tags: ['Python', 'PyTorch', 'Apache Spark', 'torch-geometric', 'Graph Neural Networks', 'IoT'],
-      link: null
+      title:    'PreBuildIQ',
+      subtitle: 'Data Pipeline & Platform Engineering',
+      tags:     ['Python', 'FastAPI', 'PostgreSQL', 'PostGIS', 'Azure', 'Playwright', 'CI/CD'],
+      link:     'https://github.com/umarkhan2000',
+      ga:       '#062318',
+      gb:       '#0a1f38'
     },
     {
-      title:  'Fraud Detection System',
-      type:   '// Machine Learning · Classification · Feature Engineering',
-      year:   '2023',
-      problem:
-        'Imbalanced transaction datasets cause standard classifiers to miss actual fraud or flood operations with false positives — both outcomes have direct financial cost.',
-      architecture:
-        'Engineered temporal and behavioural features from raw transaction logs. Applied SMOTE oversampling to address class imbalance, then trained a gradient-boosted ensemble with threshold calibration tuned to a business-defined cost ratio between missed fraud and false declines.',
-      tradeoff:
-        'Optimising for recall captures more fraud but increases false-positive volume; threshold was set by balancing the asymmetric cost of each error type rather than maximising accuracy.',
-      results: [
-        'SMOTE + ensemble outperformed vanilla logistic regression and single-model baselines',
-        'Feature importance analysis surfaced top fraud-signal predictors from 50+ engineered features',
-        'Threshold calibration reduced false-positive rate while maintaining high recall on test set'
-      ],
-      tags: ['Python', 'scikit-learn', 'Machine Learning', 'Data Science', 'Feature Engineering'],
-      link: null
+      title:    'Urban Traffic Prediction',
+      subtitle: 'Enhanced STGCN — MSc Thesis 2025',
+      tags:     ['PyTorch', 'PySpark', 'torch-geometric', 'GNN', 'Python'],
+      link:     'https://github.com/umarkhan2000',
+      ga:       '#180a30',
+      gb:       '#0a1830'
+    },
+    {
+      title:    'Fraud Detection Analysis',
+      subtitle: 'Anomaly Detection Algorithms',
+      tags:     ['Python', 'scikit-learn', 'LOF', 'Isolation Forest', 'Pandas'],
+      link:     'https://github.com/umarkhan2000',
+      ga:       '#1a0f06',
+      gb:       '#160a28'
     }
   ],
 
   certifications: [
-    { name: 'IBM Professional Data Scientist Certificate',        issuer: 'IBM',       year: '2024' },
-    { name: 'IBM Professional Data Analyst Certificate',          issuer: 'IBM',       year: '2024' },
-    { name: 'Microsoft Azure Fundamentals (AZ-900)',              issuer: 'Microsoft', year: '2024' },
-    { name: 'TensorFlow Developer Certificate',                   issuer: 'Google',    year: '2024' },
-    { name: 'Generative AI Overview for Project Managers',        issuer: 'PMI',       year: '2024' }
+    { name: 'TensorFlow Developer Certificate',          issuer: 'Google',    year: '2024' },
+    { name: 'IBM Professional Data Scientist',           issuer: 'IBM',       year: '2024' },
+    { name: 'IBM Professional Data Analyst',             issuer: 'IBM',       year: '2024' },
+    { name: 'Azure Data Fundamentals (DP-900)',          issuer: 'Microsoft', year: '2024' },
+    { name: 'Azure Fundamentals (AZ-900)',               issuer: 'Microsoft', year: '2024' },
+    { name: 'Azure Data Engineer Associate (DP-203)',    issuer: 'Microsoft', year: 'In Progress' },
+    { name: 'Generative AI Overview for Project Managers', issuer: 'PMI',    year: '2024' }
   ],
 
   contact: {
     email:    'uraza.khan2000@gmail.com',
     github:   'https://github.com/umarkhan2000',
-    linkedin: 'https://linkedin.com/in/YOUR_LINKEDIN', // ← update this
+    linkedin: 'https://www.linkedin.com/in/umarrkhan/',
     twitter:  null
   }
 };
@@ -944,7 +984,6 @@ const CONFIG = {
 
   // Skills
   document.getElementById('skills-block').innerHTML = `
-    <p class="skills-tag">-- SELECT skill FROM umar.skills ORDER BY relevance DESC</p>
     <div class="skills-wrap">
       ${CONFIG.skills.map(s => `<span class="skill-pill">${s}</span>`).join('')}
     </div>`;
@@ -960,7 +999,6 @@ const CONFIG = {
       <div class="tl-date">${e.period}</div>
       <div class="tl-title">${e.title}</div>
       <div class="tl-company">${e.company}</div>
-      <ul class="tl-bullets">${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
       <div class="tl-tags">${e.tech.map(t => `<span class="tl-tag">${t}</span>`).join('')}</div>
     </div>`).join('');
 })();
@@ -971,28 +1009,17 @@ const CONFIG = {
 // ════════════════════════════════════════════════════════════
 (function () {
   document.getElementById('featured-cards').innerHTML = CONFIG.featuredProjects.map(p => `
-    <div class="project-card">
-      <div class="pc-header">
-        <div class="pc-title">${p.title}</div>
-        <span class="pc-year">${p.year}</span>
+    <a class="proj-card" href="${p.link}" target="_blank" rel="noopener">
+      <div class="proj-card-bg" style="background:linear-gradient(135deg,${p.ga},${p.gb});"></div>
+      <div class="proj-card-bottom">
+        <div class="proj-card-title">${p.title}</div>
+        <div class="proj-card-sub">${p.subtitle}</div>
+        <div class="proj-card-chips">${p.tags.map(t => `<span class="proj-card-chip">${t}</span>`).join('')}</div>
       </div>
-      <div class="pc-type cm">${p.type}</div>
-
-      <div class="pc-section">-- problem statement</div>
-      <div class="pc-text">${p.problem}</div>
-
-      <div class="pc-section">-- architecture & approach</div>
-      <div class="pc-text">${p.architecture}</div>
-
-      <div class="pc-section">-- key tradeoff</div>
-      <div class="pc-text muted">${p.tradeoff}</div>
-
-      <div class="pc-section">-- results</div>
-      <ul class="pc-results">${p.results.map(r => `<li>${r}</li>`).join('')}</ul>
-
-      <div class="pc-tags">${p.tags.map(t => `<span class="pc-tag">${t}</span>`).join('')}</div>
-      ${p.link ? `<a class="btn btn-outline" href="${p.link}" target="_blank" style="margin-top:1.25rem;font-size:0.78rem;">View ↗</a>` : ''}
-    </div>`).join('');
+      <div class="proj-card-reveal">
+        <span class="proj-card-cta">View on GitHub →</span>
+      </div>
+    </a>`).join('');
 })();
 
 
@@ -1013,12 +1040,6 @@ const CONFIG = {
 // ════════════════════════════════════════════════════════════
 (function () {
   const u = CONFIG.githubUsername;
-  document.getElementById('gh-query').innerHTML =
-    `<span class="kw">SELECT</span> name<span class="op">,</span> description<span class="op">,</span> language<span class="op">,</span> stars<span class="op">,</span> updated_at<br>` +
-    `<span class="kw">FROM</span> <span class="id">github.repositories</span><br>` +
-    `<span class="kw">WHERE</span> owner <span class="op">=</span> <span class="str">'${u}'</span> <span class="kw">AND</span> fork <span class="op">=</span> <span class="num">false</span><br>` +
-    `<span class="kw">ORDER BY</span> updated_at <span class="kw">DESC</span><span class="op">;</span>`;
-
   const tbody = document.getElementById('repo-tbody');
 
   function ago(d) {
