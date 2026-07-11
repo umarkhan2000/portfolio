@@ -464,8 +464,14 @@
       padding: 1rem 1.25rem;
     }
     .cert-logo-row { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.65rem; }
+    .cert-logo-wrap {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: #fff; border-radius: 5px; padding: 4px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cert-logo-img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .cert-badge {
-      height: 30px; min-width: 30px; padding: 0 6px;
+      height: 36px; min-width: 36px; padding: 0 6px;
       border-radius: 5px;
       display: flex; align-items: center; justify-content: center;
       font-family: var(--heading); font-size: 0.58rem; font-weight: 700;
@@ -696,10 +702,10 @@ const CONFIG = {
       tech:    ['Statistics', 'Calculus', 'Linear Algebra', 'Academic Instruction']
     },
     {
-      title:   'Event Administrator',
+      title:   'Logistics & Marketing Coordinator',
       company: 'Hack the Valley',
       period:  '2020 — 2022',
-      tech:    ['Event Coordination', 'Hackathon Organization', 'Student Leadership', 'Community Building']
+      tech:    ['Event Logistics', 'Marketing', 'Hackathon Organization', 'Student Leadership', 'Community Building']
     }
   ],
 
@@ -1092,12 +1098,24 @@ const CONFIG = {
 // ════════════════════════════════════════════════════════════
 (function () {
   function certBadge(c) {
-    if (c.name.includes('TensorFlow')) return `<div class="cert-badge" style="background:#E65100">TF</div>`;
-    if (c.name.includes('Azure Data Engineer')) return `<div class="cert-badge" style="background:#005BA1">DP-203</div>`;
-    if (c.name.includes('Azure Data Fund'))     return `<div class="cert-badge" style="background:#0078D4">DP-900</div>`;
-    if (c.name.includes('Azure Fund'))          return `<div class="cert-badge" style="background:#0078D4">AZ-900</div>`;
-    if (c.issuer === 'IBM')                     return `<div class="cert-badge" style="background:#1F70C1">IBM</div>`;
-    if (c.issuer === 'PMI')                     return `<div class="cert-badge" style="background:#003087">PMI</div>`;
+    const logos = {
+      tensorflow: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tensorflow/tensorflow-original.svg',
+      azure:      'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg',
+      ibm:        'https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg',
+      pmi:        'https://logo.clearbit.com/pmi.org'
+    };
+    const fallbacks = { tensorflow:'#E65100', azure:'#0078D4', ibm:'#1F70C1', pmi:'#003087' };
+    const fallbackTxt = { tensorflow:'TF', azure:'Az', ibm:'IBM', pmi:'PMI' };
+
+    function logoImg(key) {
+      const fb = `this.parentElement.outerHTML='<div class=\\"cert-badge\\" style=\\"background:${fallbacks[key]}\\">${fallbackTxt[key]}</div>'`;
+      return `<div class="cert-logo-wrap"><img class="cert-logo-img" src="${logos[key]}" alt="${key}" loading="lazy" onerror="${fb}"></div>`;
+    }
+
+    if (c.name.includes('TensorFlow')) return logoImg('tensorflow');
+    if (c.issuer === 'Microsoft')      return logoImg('azure');
+    if (c.issuer === 'IBM')            return logoImg('ibm');
+    if (c.issuer === 'PMI')            return logoImg('pmi');
     return `<div class="cert-badge" style="background:var(--border)">${c.issuer.substring(0,2)}</div>`;
   }
 
