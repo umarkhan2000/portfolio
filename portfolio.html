@@ -98,7 +98,7 @@
 
     .hero-sql {
       font-family: var(--mono);
-      font-size: clamp(0.95rem, 2.4vw, 1.35rem);
+      font-size: clamp(1.35rem, 3.5vw, 2.2rem);
       margin-bottom: 2.5rem;
       line-height: 1.6;
       min-height: 2em;
@@ -131,13 +131,14 @@
 
     #slot-dropdown {
       position: absolute;
-      top: calc(100% + 10px);
+      top: 100%;
       left: 50%;
       transform: translateX(-50%);
       background: var(--panel2);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 0.3rem 0;
+      padding-top: 0.6rem; /* visual gap via internal padding, not external margin */
       min-width: 155px;
       opacity: 0;
       visibility: hidden;
@@ -518,7 +519,7 @@
   <a class="nav-link" href="#contact">'contact'</a>
   <span style="margin-left:0.25rem;"></span>
   <span class="nav-kw">FROM</span>
-  <span class="nav-id">umar</span><span class="nav-op">.</span><span class="nav-id">khan</span><span class="nav-op">;</span>
+  <span class="nav-id">Umar</span><span class="nav-op">.</span><span class="nav-id">Khan</span><span class="nav-op">;</span>
 </nav>
 
 <!-- ── HERO ────────────────────────────────────────── -->
@@ -540,7 +541,7 @@
 <!-- ── ABOUT ───────────────────────────────────────── -->
 <section id="about">
   <div class="section-inner">
-    <p class="section-tag">-- about umar.khan</p>
+    <p class="section-tag">-- about Umar.Khan</p>
     <h2 class="section-title">About Me</h2>
     <div class="section-bar"></div>
     <div class="about-grid" id="about-grid"></div>
@@ -817,11 +818,11 @@ const CONFIG = {
         `<span id="hero-slot"><a class="str" href="#${sections[idx]}">'${sections[idx]}'</a></span>` +
         `<div id="slot-dropdown">${dropdownHtml()}</div>` +
       `</span> ` +
-      `<span class="kw">FROM</span> <span class="id">umar</span><span class="op">.</span><span class="id">khan</span><span class="op">;</span>`;
+      `<span class="kw">FROM</span> <span class="id">Umar</span><span class="op">.</span><span class="id">Khan</span><span class="op">;</span>`;
   }
 
   let i = 0;
-  const plain = "SELECT 'about' FROM umar.khan;";
+  const plain = "SELECT 'about' FROM Umar.Khan;";
   function type() {
     if (i < plain.length) {
       container.innerHTML = escHtml(plain.slice(0, i + 1)) + '<span class="cursor"></span>';
