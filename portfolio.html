@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umar Khan — Data Engineer & Scientist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@300;400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #0d1117;
+      --panel:      #131720;
+      --panel2:     #1b1f29;
+      --border:     #272c38;
+      --text:       #d9dce3;
+      --muted:      #8b92a5;
+      --teal:       #4fd1c5;
+      --teal-dim:   rgba(79,209,197,0.12);
+      --purple:     #c678dd;
+      --green:      #98c379;
+      --blue:       #61afef;
+      --orange:     #e5c07b;
+      --red:        #e06c75;
+      --mono:       'IBM Plex Mono', monospace;
+      --sans:       'IBM Plex Sans', sans-serif;
+      --heading:    'Space Grotesk', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── CANVAS ────────────────────────────────────── */
+    #neural-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── STICKY NAV ────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10,12,18,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 2rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      transform: translateY(-110%);
+      transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+    }
+    #nav.visible { transform: translateY(0); }
+
+    .nav-kw  { color: var(--purple); }
+    .nav-id  { color: var(--blue); }
+    .nav-op  { color: var(--red); }
+    .nav-sep { color: var(--muted); margin: 0 0.1rem; }
+    .nav-link {
+      color: var(--green);
+      text-decoration: none;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover { background: var(--teal-dim); color: var(--teal); }
+    .nav-link.active { color: var(--teal); }
+
+    /* ── HERO ──────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 1;
+      background: transparent;
+    }
+
+    .hero-sql {
+      font-family: var(--mono);
+      font-size: clamp(0.95rem, 2.4vw, 1.35rem);
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+      min-height: 2em;
+    }
+
+    .kw  { color: var(--purple); }
+    .str { color: var(--green); }
+    .id  { color: var(--blue); }
+    .op  { color: var(--red); }
+    .cm  { color: var(--muted); font-style: italic; }
+    .num { color: var(--orange); }
+
+    #hero-slot {
+      display: inline-block;
+      min-width: 140px;
+      transition: opacity 0.25s ease;
+    }
+    #hero-slot a {
+      color: var(--green);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    #hero-slot a:hover { color: var(--teal); }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--teal);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-name {
+      font-family: var(--heading);
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, var(--text) 50%, var(--teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-role {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.3px;
+    }
+    .hero-role .accent { color: var(--teal); }
+
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+    }
+    .btn-primary { background: var(--teal); color: #0a0c12; font-weight: 600; }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-outline { border: 1px solid var(--border); background: transparent; color: var(--text); }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      animation: floatY 2.2s ease-in-out infinite;
+    }
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--teal), transparent);
+    }
+    @keyframes floatY {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(-7px); }
+    }
+
+    /* ── SECTION WRAPPERS ──────────────────────────── */
+    .section-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .section-alt { background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 1.25rem;
+    }
+    .section-title {
+      font-family: var(--heading);
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .section-bar {
+      width: 2.5rem;
+      height: 2px;
+      background: var(--teal);
+      border-radius: 1px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ─────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 3rem;
+      align-items: start;
+      margin-bottom: 3rem;
+    }
+    .about-prose p { margin-bottom: 1rem; font-size: 1rem; }
+    .about-prose p:last-child { margin-bottom: 0; }
+
+    .json-panel {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+    .json-titlebar {
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dr { background: #e06c75; }
+    .dy { background: #e5c07b; }
+    .dg { background: #98c379; }
+    .json-fname { margin-left: auto; color: var(--muted); font-size: 0.72rem; }
+    .json-body { padding: 1.1rem 1.25rem; line-height: 2.1; }
+    .jk { color: var(--blue); }
+    .jv { color: var(--green); }
+    .jp { color: var(--muted); }
+
+    .skills-block { margin-top: 0.5rem; }
+    .skills-tag {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 0.9rem;
+    }
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .skill-pill {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.28rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--muted);
+      background: var(--panel2);
+      transition: border-color 0.15s, color 0.15s;
+      cursor: default;
+    }
+    .skill-pill:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* ── EXPERIENCE ────────────────────────────────── */
+    .timeline { padding-left: 1.5rem; position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 10px; bottom: 10px;
+      width: 1px;
+      background: var(--border);
+    }
+    .tl-item {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 3.5rem;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -1.96rem;
+      top: 5px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--teal);
+    }
+    .tl-date { font-family: var(--mono); font-size: 0.76rem; color: var(--teal); margin-bottom: 0.35rem; }
+    .tl-title { font-family: var(--heading); font-size: 1.15rem; font-weight: 600; margin-bottom: 0.15rem; }
+    .tl-company { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin-bottom: 0.9rem; }
+    .tl-bullets { list-style: none; margin-bottom: 1rem; }
+    .tl-bullets li {
+      position: relative;
+      padding-left: 1.2rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+    .tl-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-size: 0.72rem; top: 0.22rem; }
+    .tl-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tl-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 0.18rem 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--muted);
+    }
+
+    /* ── PROJECTS: FEATURED ────────────────────────── */
+    .featured-label { font-family: var(--mono); font-size: 0.77rem; color: var(--muted); font-style: italic; margin-bottom: 1.5rem; }
+    .project-card {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: rgba(79,209,197,0.4); transform: translateY(-2px); }
+
+    .pc-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.3rem; }
+    .pc-title { font-family: var(--heading); font-size: 1.15rem; font-weight: 600; }
+    .pc-year { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); border: 1px solid var(--border); border-radius: 3px; padding: 0.18rem 0.55rem; white-space: nowrap; }
+    .pc-type { font-family: var(--mono); font-size: 0.72rem; color: var(--orange); margin-bottom: 1.5rem; }
+
+    .pc-section { font-family: var(--mono); font-size: 0.71rem; color: var(--muted); font-style: italic; margin: 1.1rem 0 0.3rem; }
+    .pc-text { font-size: 0.93rem; line-height: 1.75; color: var(--text); }
+    .pc-text.muted { color: var(--muted); }
+
+    .pc-results { list-style: none; margin-top: 0.4rem; }
+    .pc-results li {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .pc-results li:last-child { border-bottom: none; }
+    .pc-results li::before { content: '✓'; color: var(--teal); font-size: 0.68rem; flex-shrink: 0; }
+
+    .pc-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1.25rem; }
+    .pc-tag { font-family: var(--mono); font-size: 0.7rem; padding: 0.18rem 0.55rem; border: 1px solid var(--border); border-radius: 3px; color: var(--muted); }
+
+    /* ── PROJECTS: CERTS ───────────────────────────── */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+      margin-bottom: 4rem;
+    }
+    .cert-card {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+    }
+    .cert-name { font-size: 0.88rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .cert-meta { font-family: var(--mono); font-size: 0.72rem; }
+    .cert-issuer { color: var(--teal); }
+
+    /* ── PROJECTS: GITHUB TABLE ────────────────────── */
+    .gh-query { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); line-height: 1.9; margin-bottom: 1.5rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
+    .repo-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.78rem; }
+    .repo-table th {
+      text-align: left;
+      padding: 0.6rem 1rem;
+      background: rgba(39,44,56,0.7);
+      color: var(--blue);
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .repo-table td { padding: 0.55rem 1rem; border-bottom: 1px solid rgba(39,44,56,0.6); vertical-align: top; }
+    .repo-table tr:last-child td { border-bottom: none; }
+    .repo-table tr:hover td { background: rgba(79,209,197,0.03); }
+    .r-name a { color: var(--teal); text-decoration: none; }
+    .r-name a:hover { text-decoration: underline; }
+    .r-desc { color: var(--muted); max-width: 280px; }
+    .r-lang { color: var(--orange); }
+    .r-null { color: rgba(139,146,165,0.35); }
+    .r-stars { color: var(--orange); }
+    .r-date { color: var(--muted); white-space: nowrap; }
+    .table-msg { text-align: center; padding: 1.5rem; color: var(--muted); font-style: italic; }
+
+    /* ── CONTACT ───────────────────────────────────── */
+    .contact-block {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      line-height: 2.1;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem 2rem;
+      max-width: 560px;
+    }
+    .c-fn   { color: var(--blue); }
+    .c-prop { color: var(--blue); }
+    .c-link { color: var(--green); text-decoration: none; transition: color 0.15s; }
+    .c-link:hover { color: var(--teal); }
+
+    .contact-icons { display: flex; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .c-icon {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .c-icon:hover { color: var(--teal); }
+
+    /* ── FOOTER ────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── RESPONSIVE ────────────────────────────────── */
+    @media (max-width: 800px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .section-inner { padding: 4rem 1.25rem; }
+      .hero-sql { font-size: 0.85rem; }
+      #nav { padding: 0.6rem 1rem; font-size: 0.75rem; gap: 0.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="neural-canvas"></canvas>
+
+<!-- ── STICKY NAV ──────────────────────────────────── -->
+<nav id="nav">
+  <span class="nav-kw">SELECT</span>
+  <a class="nav-link" href="#about">'about'</a><span class="nav-sep">,</span>
+  <a class="nav-link" href="#experience">'experience'</a><span class="nav-sep">,</span>
+  <a class="nav-link" href="#projects">'projects'</a><span class="nav-sep">,</span>
+  <a class="nav-link" href="#contact">'contact'</a>
+  <span style="margin-left:0.25rem;"></span>
+  <span class="nav-kw">FROM</span>
+  <span class="nav-id">umar</span><span class="nav-op">.</span><span class="nav-id">khan</span><span class="nav-op">;</span>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-sql" id="hero-sql"></div>
+  <h1 class="hero-name">Umar Khan</h1>
+  <p class="hero-role">
+    <span class="accent">data engineer</span>
+    <span style="margin:0 0.5rem;color:var(--border)">·</span>
+    <span class="accent">data scientist</span>
+  </p>
+  <div class="hero-btns">
+    <a class="btn btn-primary" href="#projects">View Projects</a>
+    <a class="btn btn-outline" href="#contact">Get in Touch</a>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- ── ABOUT ───────────────────────────────────────── -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-tag">-- about umar.khan</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-bar"></div>
+    <div class="about-grid" id="about-grid"></div>
+    <div id="skills-block"></div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ──────────────────────────────────── -->
+<div class="section-alt">
+  <section id="experience">
+    <div class="section-inner">
+      <p class="section-tag">-- SELECT * FROM umar.experience ORDER BY start_date DESC</p>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-bar"></div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ── PROJECTS ────────────────────────────────────── -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-tag">-- featured_projects UNION ALL repositories</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-bar"></div>
+
+    <p class="featured-label">-- featured</p>
+    <div id="featured-cards"></div>
+
+    <p class="featured-label" style="margin-top:3.5rem;">-- certifications</p>
+    <div class="cert-grid" id="cert-grid"></div>
+
+    <p class="featured-label">-- browse all repositories</p>
+    <div class="gh-query" id="gh-query"></div>
+    <div class="table-wrap">
+      <table class="repo-table">
+        <thead>
+          <tr>
+            <th>name</th>
+            <th>description</th>
+            <th>language</th>
+            <th>stars</th>
+            <th>updated</th>
+          </tr>
+        </thead>
+        <tbody id="repo-tbody">
+          <tr><td colspan="5" class="table-msg">-- executing query...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ─────────────────────────────────────── -->
+<div class="section-alt">
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-tag">-- contact.send(message)</p>
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="section-bar"></div>
+      <div id="contact-block"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <span class="cm">-- built with vanilla js · zero dependencies · zero build steps</span><br>
+  <span style="color:var(--border);margin-top:0.4rem;display:block;">© 2025 Umar Khan</span>
+</footer>
+
+<script>
+// ════════════════════════════════════════════════════════════
+//  CONFIG — edit this object to update the entire page
+// ════════════════════════════════════════════════════════════
+const CONFIG = {
+  name:          'Umar Khan',
+  githubUsername:'umarkhan2000',
+
+  about: [
+    'I build the full data stack — from ingestion pipelines to predictive models. My work sits at the intersection of data engineering and machine learning: designing systems that move data reliably, and extracting signal from it once it lands.',
+    'Currently finishing an MSc in Computer Science at the University of York (2025), where my thesis applied spatio-temporal graph neural networks to urban traffic prediction, fusing heterogeneous IoT streams via a Spark preprocessing pipeline.',
+    'Previously a Business Intelligence & Reporting Analyst at TD Bank, building ETL pipelines and analytics dashboards for 200+ stakeholders. I care about making data work end-to-end: clean, fast, and actionable.'
+  ],
+
+  profile: {
+    'education':    'MSc Computer Science, University of York (2025)',
+    'undergraduate':'HBSc Statistics + Data Science/ML, UofT',
+    'current_role': 'BI & Reporting Analyst III @ TD Bank',
+    'thesis':       'Enhanced STGCN — Urban Traffic Prediction',
+    'location':     'Toronto, ON, Canada',
+    'open_to':      'Data Engineering / Data Science roles'
+  },
+
+  skills: [
+    'Python', 'SQL', 'Apache Spark', 'PyTorch', 'dbt',
+    'Tableau', 'Power BI', 'Hadoop', 'scikit-learn',
+    'torch-geometric', 'Azure', 'Git',
+    'pandas', 'numpy', 'ETL Pipelines',
+    'Graph Neural Networks', 'Statistical Modelling'
+  ],
+
+  experience: [
+    {
+      title:   'Business Intelligence & Reporting Analyst III',
+      company: 'TD Bank',
+      period:  '2021 — Present',
+      bullets: [
+        'Automated ETL pipelines, reducing manual reporting overhead and enabling near-real-time dashboard refresh for 200+ business stakeholders',
+        'Designed and maintained Tableau dashboards tracking KPIs across multiple business lines, improving data visibility for senior leadership',
+        'Led data quality initiatives across core BI reporting infrastructure, improving reliability and audit readiness'
+      ],
+      tech: ['SQL', 'Python', 'Tableau', 'Apache Spark', 'Hadoop', 'Power BI']
+    }
+    // Add further experience entries above this comment
+  ],
+
+  featuredProjects: [
+    {
+      title:  'Urban Traffic Speed Prediction via Enhanced STGCN',
+      type:   '// Research · Data Engineering · Deep Learning',
+      year:   '2025',
+      problem:
+        'Most GNN traffic models study highway sensors, leaving the 71% of congestion incidents that occur on urban arterials understudied. Existing approaches also treat data modalities in isolation — ignoring how weather conditions, road topology, and vehicle flows jointly drive congestion.',
+      architecture:
+        'Fused CityPulse IoT sensor readings (traffic + weather, Aarhus) with NYC Taxi GPS traces via an Apache Spark preprocessing pipeline with DTW temporal alignment and outlier filtering. Built a dynamic-adjacency STGCN (Spatio-Temporal Graph Convolutional Network) that re-computes its adjacency matrix each timestep based on real-time traffic correlation — addressing the static-graph limitation that causes 18–22% error spikes during peak hours.',
+      tradeoff:
+        'Dynamic adjacency adds ~15× training cost vs. static STGCN. Mitigated via attention-guided edge pruning: low-weight edges are dropped during inference, cutting compute ~60% with <2% accuracy loss.',
+      results: [
+        '46% MAE reduction over LSTM baseline — 8.65 vs 15.92 (original traffic speed units)',
+        'Best RMSE across all 5 variants at 14.62 (CNN baseline: 15.18)',
+        '3-seed reproducibility protocol across all model variants',
+        'Evaluated on two distinct urban typologies: organic-grid Aarhus + structured NYC'
+      ],
+      tags: ['Python', 'PyTorch', 'Apache Spark', 'torch-geometric', 'Graph Neural Networks', 'IoT'],
+      link: null
+    },
+    {
+      title:  'Fraud Detection System',
+      type:   '// Machine Learning · Classification · Feature Engineering',
+      year:   '2023',
+      problem:
+        'Imbalanced transaction datasets cause standard classifiers to miss actual fraud or flood operations with false positives — both outcomes have direct financial cost.',
+      architecture:
+        'Engineered temporal and behavioural features from raw transaction logs. Applied SMOTE oversampling to address class imbalance, then trained a gradient-boosted ensemble with threshold calibration tuned to a business-defined cost ratio between missed fraud and false declines.',
+      tradeoff:
+        'Optimising for recall captures more fraud but increases false-positive volume; threshold was set by balancing the asymmetric cost of each error type rather than maximising accuracy.',
+      results: [
+        'SMOTE + ensemble outperformed vanilla logistic regression and single-model baselines',
+        'Feature importance analysis surfaced top fraud-signal predictors from 50+ engineered features',
+        'Threshold calibration reduced false-positive rate while maintaining high recall on test set'
+      ],
+      tags: ['Python', 'scikit-learn', 'Machine Learning', 'Data Science', 'Feature Engineering'],
+      link: null
+    }
+  ],
+
+  certifications: [
+    { name: 'IBM Professional Data Scientist Certificate',        issuer: 'IBM',       year: '2024' },
+    { name: 'IBM Professional Data Analyst Certificate',          issuer: 'IBM',       year: '2024' },
+    { name: 'Microsoft Azure Fundamentals (AZ-900)',              issuer: 'Microsoft', year: '2024' },
+    { name: 'TensorFlow Developer Certificate',                   issuer: 'Google',    year: '2024' },
+    { name: 'Generative AI Overview for Project Managers',        issuer: 'PMI',       year: '2024' }
+  ],
+
+  contact: {
+    email:    'uraza.khan2000@gmail.com',
+    github:   'https://github.com/umarkhan2000',
+    linkedin: 'https://linkedin.com/in/YOUR_LINKEDIN', // ← update this
+    twitter:  null
+  }
+};
+
+
+// ════════════════════════════════════════════════════════════
+//  NEURAL NETWORK CANVAS
+// ════════════════════════════════════════════════════════════
+(function () {
+  const canvas = document.getElementById('neural-canvas');
+  const ctx    = canvas.getContext('2d');
+  const COUNT  = 75;
+  const LINK   = 155;
+  const PULL   = 120;
+  let W, H, nodes;
+  const mouse = { x: -999, y: -999 };
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function mkNodes() {
+    nodes = Array.from({ length: COUNT }, (_, i) => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.32,
+      vy: (Math.random() - 0.5) * 0.32,
+      r:  Math.random() * 1.8 + 0.8,
+      hi: i < 7
+    }));
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const d  = Math.hypot(dx, dy);
+        if (d < LINK) {
+          const a = (1 - d / LINK) * 0.25;
+          ctx.strokeStyle = `rgba(79,209,197,${a})`;
+          ctx.lineWidth = 0.6;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (const n of nodes) {
+      const mdx = mouse.x - n.x;
+      const mdy = mouse.y - n.y;
+      const md  = Math.hypot(mdx, mdy);
+      if (md < PULL) {
+        const f = (1 - md / PULL) * 0.035;
+        n.vx += mdx * f;
+        n.vy += mdy * f;
+      }
+      const sp = Math.hypot(n.vx, n.vy);
+      if (sp > 1.1) { n.vx *= 0.95; n.vy *= 0.95; }
+      n.x += n.vx;
+      n.y += n.vy;
+      if (n.x < 0 || n.x > W) n.vx *= -1;
+      if (n.y < 0 || n.y > H) n.vy *= -1;
+
+      const glow = md < PULL ? 0.25 + (1 - md / PULL) * 0.55 : 0.25;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = n.hi
+        ? `rgba(79,209,197,${Math.min(glow + 0.25, 1)})`
+        : `rgba(139,146,165,${glow})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', () => { resize(); mkNodes(); });
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  resize(); mkNodes(); tick();
+})();
+
+
+// ════════════════════════════════════════════════════════════
+//  HERO: SQL TYPEWRITER + CYCLING SLOT
+// ════════════════════════════════════════════════════════════
+(function () {
+  const container = document.getElementById('hero-sql');
+  const sections  = ['about', 'experience', 'projects', 'contact'];
+  let   idx       = 0;
+  let   cycling   = false;
+
+  const plain  = "SELECT 'about' FROM umar.khan;";
+  const styled = () => `<span class="kw">SELECT</span> <span id="hero-slot"><a class="str" href="#${sections[idx]}">'${sections[idx]}'</a></span> <span class="kw">FROM</span> <span class="id">umar</span><span class="op">.</span><span class="id">khan</span><span class="op">;</span>`;
+
+  // Cursor always appended while typing
+  let i = 0;
+  function type() {
+    if (i < plain.length) {
+      container.innerHTML = escHtml(plain.slice(0, i + 1)) + '<span class="cursor"></span>';
+      i++;
+      setTimeout(type, i < 8 ? 90 : 48);
+    } else {
+      // Fade to styled
+      container.style.transition = 'opacity 0.2s';
+      container.style.opacity    = '0';
+      setTimeout(() => {
+        container.innerHTML = styled();
+        container.style.opacity = '1';
+        startCycle();
+      }, 200);
+    }
+  }
+
+  function startCycle() {
+    if (cycling) return;
+    cycling = true;
+    setInterval(() => {
+      idx = (idx + 1) % sections.length;
+      const slot = document.getElementById('hero-slot');
+      if (!slot) return;
+      slot.style.transition = 'opacity 0.22s';
+      slot.style.opacity    = '0';
+      setTimeout(() => {
+        slot.innerHTML = `<a class="str" href="#${sections[idx]}">'${sections[idx]}'</a>`;
+        slot.style.opacity = '1';
+      }, 220);
+    }, 2000);
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  setTimeout(type, 500);
+})();
+
+
+// ════════════════════════════════════════════════════════════
+//  STICKY NAV + ACTIVE SECTION HIGHLIGHT
+// ════════════════════════════════════════════════════════════
+(function () {
+  const nav    = document.getElementById('nav');
+  const hero   = document.getElementById('hero');
+  const sIds   = ['about','experience','projects','contact'];
+
+  new IntersectionObserver(([e]) => {
+    nav.classList.toggle('visible', !e.isIntersecting);
+  }, { threshold: 0.05 }).observe(hero);
+
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('#nav .nav-link').forEach(l => l.classList.remove('active'));
+        document.querySelector(`#nav .nav-link[href="#${e.target.id}"]`)?.classList.add('active');
+      }
+    });
+  }, { threshold: 0.35 }).observe(document.getElementById('about'));
+
+  sIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          document.querySelectorAll('#nav .nav-link').forEach(l => l.classList.remove('active'));
+          document.querySelector(`#nav .nav-link[href="#${id}"]`)?.classList.add('active');
+        }
+      });
+    }, { threshold: 0.3 }).observe(el);
+  });
+})();
+
+
+// ════════════════════════════════════════════════════════════
+//  RENDER: ABOUT
+// ════════════════════════════════════════════════════════════
+(function () {
+  const grid = document.getElementById('about-grid');
+
+  // Prose
+  const prose = document.createElement('div');
+  prose.className = 'about-prose';
+  prose.innerHTML = CONFIG.about.map(p => `<p>${p}</p>`).join('');
+  grid.appendChild(prose);
+
+  // JSON panel
+  const entries = Object.entries(CONFIG.profile);
+  const panel = document.createElement('div');
+  panel.className = 'json-panel';
+  panel.innerHTML = `
+    <div class="json-titlebar">
+      <span class="dot dr"></span>
+      <span class="dot dy"></span>
+      <span class="dot dg"></span>
+      <span class="json-fname">profile.json</span>
+    </div>
+    <div class="json-body">
+      <span class="jp">{</span><br>
+      ${entries.map(([k,v],i) => `
+        &nbsp;&nbsp;<span class="jk">"${k}"</span><span class="jp">:</span>
+        <span class="jv">"${v}"</span>${i < entries.length-1 ? '<span class="jp">,</span>' : ''}
+      `).join('<br>')}
+      <br><span class="jp">}</span>
+    </div>`;
+  grid.appendChild(panel);
+
+  // Skills
+  document.getElementById('skills-block').innerHTML = `
+    <p class="skills-tag">-- SELECT skill FROM umar.skills ORDER BY relevance DESC</p>
+    <div class="skills-wrap">
+      ${CONFIG.skills.map(s => `<span class="skill-pill">${s}</span>`).join('')}
+    </div>`;
+})();
+
+
+// ════════════════════════════════════════════════════════════
+//  RENDER: EXPERIENCE
+// ════════════════════════════════════════════════════════════
+(function () {
+  document.getElementById('timeline').innerHTML = CONFIG.experience.map(e => `
+    <div class="tl-item">
+      <div class="tl-date">${e.period}</div>
+      <div class="tl-title">${e.title}</div>
+      <div class="tl-company">${e.company}</div>
+      <ul class="tl-bullets">${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+      <div class="tl-tags">${e.tech.map(t => `<span class="tl-tag">${t}</span>`).join('')}</div>
+    </div>`).join('');
+})();
+
+
+// ════════════════════════════════════════════════════════════
+//  RENDER: FEATURED PROJECTS
+// ════════════════════════════════════════════════════════════
+(function () {
+  document.getElementById('featured-cards').innerHTML = CONFIG.featuredProjects.map(p => `
+    <div class="project-card">
+      <div class="pc-header">
+        <div class="pc-title">${p.title}</div>
+        <span class="pc-year">${p.year}</span>
+      </div>
+      <div class="pc-type cm">${p.type}</div>
+
+      <div class="pc-section">-- problem statement</div>
+      <div class="pc-text">${p.problem}</div>
+
+      <div class="pc-section">-- architecture & approach</div>
+      <div class="pc-text">${p.architecture}</div>
+
+      <div class="pc-section">-- key tradeoff</div>
+      <div class="pc-text muted">${p.tradeoff}</div>
+
+      <div class="pc-section">-- results</div>
+      <ul class="pc-results">${p.results.map(r => `<li>${r}</li>`).join('')}</ul>
+
+      <div class="pc-tags">${p.tags.map(t => `<span class="pc-tag">${t}</span>`).join('')}</div>
+      ${p.link ? `<a class="btn btn-outline" href="${p.link}" target="_blank" style="margin-top:1.25rem;font-size:0.78rem;">View ↗</a>` : ''}
+    </div>`).join('');
+})();
+
+
+// ════════════════════════════════════════════════════════════
+//  RENDER: CERTIFICATIONS
+// ════════════════════════════════════════════════════════════
+(function () {
+  document.getElementById('cert-grid').innerHTML = CONFIG.certifications.map(c => `
+    <div class="cert-card">
+      <div class="cert-name">${c.name}</div>
+      <div class="cert-meta"><span class="cert-issuer">${c.issuer}</span> · ${c.year}</div>
+    </div>`).join('');
+})();
+
+
+// ════════════════════════════════════════════════════════════
+//  RENDER: GITHUB REPOS
+// ════════════════════════════════════════════════════════════
+(function () {
+  const u = CONFIG.githubUsername;
+  document.getElementById('gh-query').innerHTML =
+    `<span class="kw">SELECT</span> name<span class="op">,</span> description<span class="op">,</span> language<span class="op">,</span> stars<span class="op">,</span> updated_at<br>` +
+    `<span class="kw">FROM</span> <span class="id">github.repositories</span><br>` +
+    `<span class="kw">WHERE</span> owner <span class="op">=</span> <span class="str">'${u}'</span> <span class="kw">AND</span> fork <span class="op">=</span> <span class="num">false</span><br>` +
+    `<span class="kw">ORDER BY</span> updated_at <span class="kw">DESC</span><span class="op">;</span>`;
+
+  const tbody = document.getElementById('repo-tbody');
+
+  function ago(d) {
+    const s = (Date.now() - new Date(d)) / 1000;
+    if (s < 3600)     return `${Math.floor(s/60)}m ago`;
+    if (s < 86400)    return `${Math.floor(s/3600)}h ago`;
+    if (s < 2592000)  return `${Math.floor(s/86400)}d ago`;
+    return new Date(d).toLocaleDateString('en-CA',{year:'numeric',month:'short'});
+  }
+
+  fetch(`https://api.github.com/users/${u}/repos?sort=updated&per_page=20`)
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(repos => {
+      const rows = repos.filter(r => !r.fork);
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="table-msg">-- 0 rows returned</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td class="r-name"><a href="${r.html_url}" target="_blank">${r.name}</a></td>
+          <td class="r-desc">${r.description ?? '<span class="r-null">NULL</span>'}</td>
+          <td class="r-lang">${r.language   ?? '<span class="r-null">NULL</span>'}</td>
+          <td class="r-stars">★ ${r.stargazers_count}</td>
+          <td class="r-date">${ago(r.updated_at)}</td>
+        </tr>`).join('');
+    })
+    .catch(() => {
+      tbody.innerHTML = `<tr><td colspan="5" class="table-msg">-- error fetching repositories</td></tr>`;
+    });
+})();
+
+
+// ════════════════════════════════════════════════════════════
+//  RENDER: CONTACT
+// ════════════════════════════════════════════════════════════
+(function () {
+  const { email, github, linkedin, twitter } = CONFIG.contact;
+  const links = [
+    email    && { k:'email',    v: email,    h: `mailto:${email}` },
+    github   && { k:'github',   v: github,   h: github            },
+    linkedin && { k:'linkedin', v: linkedin, h: linkedin          },
+    twitter  && { k:'twitter',  v: twitter,  h: twitter           }
+  ].filter(Boolean);
+
+  const iconEmail = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`;
+  const iconGh    = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>`;
+  const iconLi    = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`;
+  const icons = { email: iconEmail, github: iconGh, linkedin: iconLi, twitter: '' };
+
+  document.getElementById('contact-block').innerHTML = `
+    <div class="contact-block">
+      <span class="c-fn kw">contact</span><span class="op">.</span><span class="c-fn" style="color:var(--blue)">send</span><span class="op">(</span><span class="kw">{</span><br>
+      ${links.map((l,i) => `
+        &nbsp;&nbsp;<span class="c-prop">${l.k}</span><span class="op">:</span>
+        <a class="c-link str" href="${l.h}" target="_blank">'${l.v}'</a>${i < links.length-1 ? '<span class="op">,</span>' : ''}
+      `).join('<br>')}
+      <br><span class="kw">}</span><span class="op">);</span>
+    </div>
+    <div class="contact-icons">
+      ${email    ? `<a class="c-icon" href="mailto:${email}">${iconEmail} email</a>`        : ''}
+      ${github   ? `<a class="c-icon" href="${github}"   target="_blank">${iconGh} github</a>`  : ''}
+      ${linkedin ? `<a class="c-icon" href="${linkedin}" target="_blank">${iconLi} linkedin</a>` : ''}
+    </div>`;
+})();
+</script>
+</body>
+</html>
