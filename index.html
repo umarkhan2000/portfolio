@@ -193,23 +193,27 @@
     }
     .hero-name::before { content: '-- '; color: var(--muted); }
 
-    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-
-    .btn {
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      padding: 0.6rem 1.4rem;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-      border: none;
-      display: inline-block;
+    .hero-links {
+      display: flex;
+      gap: 2.25rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
     }
-    .btn-primary { background: var(--teal); color: #0a0c12; font-weight: 600; }
-    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .btn-outline { border: 1px solid var(--border); background: transparent; color: var(--text); }
-    .btn-outline:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
+    .hero-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s, transform 0.2s;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.5px;
+    }
+    .hero-link:hover { color: var(--teal); transform: translateY(-2px); }
+    .hero-link svg { width: 24px; height: 24px; }
 
     .scroll-hint {
       position: absolute;
@@ -707,10 +711,19 @@
 <section id="hero">
   <p class="hero-name">Umar Khan</p>
   <div class="hero-sql" id="hero-sql"></div>
-  <div class="hero-btns">
-    <a class="btn btn-primary" href="#projects">View Projects</a>
-    <a class="btn btn-outline" href="#contact">Get in Touch</a>
-    <a class="btn btn-outline" href="Umar_Khan_Resume.pdf" download>Download Resume</a>
+  <div class="hero-links">
+    <a class="hero-link" href="mailto:uraza.khan2000@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <span>email</span>
+    </a>
+    <a class="hero-link" href="https://www.linkedin.com/in/umarrkhan/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      <span>linkedin</span>
+    </a>
+    <a class="hero-link" href="Umar_Khan_Resume.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+      <span>resume</span>
+    </a>
   </div>
   <div class="scroll-hint">scroll</div>
 </section>
