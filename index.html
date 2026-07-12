@@ -607,12 +607,66 @@
       z-index: 1;
     }
 
+    /* ── HAMBURGER / MOBILE NAV ───────────────────── */
+    .nav-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+      margin-left: auto;
+      padding: 0.2rem;
+      line-height: 1;
+    }
+    .nav-brand {
+      display: none;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    #nav-drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,12,18,0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    #nav-drawer.open { opacity: 1; pointer-events: auto; }
+    .nav-drawer-link {
+      font-family: var(--mono);
+      font-size: 1.6rem;
+      color: var(--green);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-drawer-link:hover { color: var(--teal); }
+    .nav-drawer-close {
+      position: absolute;
+      top: 1.25rem; right: 1.5rem;
+      background: none; border: none;
+      color: var(--muted); cursor: pointer;
+      font-family: var(--mono); font-size: 1.3rem;
+      padding: 0.5rem; transition: color 0.15s;
+    }
+    .nav-drawer-close:hover { color: var(--text); }
+
     /* ── RESPONSIVE ────────────────────────────────── */
     @media (max-width: 800px) {
       .about-grid { grid-template-columns: 1fr; }
       .section-inner { padding: 4rem 1.25rem; }
-      .hero-sql { font-size: 0.85rem; }
-      #nav { padding: 0.6rem 1rem; font-size: 0.75rem; gap: 0.25rem; }
+      #nav { padding: 0.65rem 1.25rem; }
+      .nav-desktop { display: none; }
+      .nav-hamburger { display: block; }
+      .nav-brand { display: block; }
     }
   </style>
 </head>
@@ -622,16 +676,32 @@
 
 <!-- ── STICKY NAV ──────────────────────────────────── -->
 <nav id="nav">
-  <span class="nav-kw">SELECT</span>
-  <a class="nav-link" href="#about">'about'</a><span class="nav-sep">,</span>
-  <a class="nav-link" href="#education">'education'</a><span class="nav-sep">,</span>
-  <a class="nav-link" href="#experience">'experience'</a><span class="nav-sep">,</span>
-  <a class="nav-link" href="#projects">'projects'</a><span class="nav-sep">,</span>
-  <a class="nav-link" href="#contact">'contact'</a>
-  <span style="margin-left:0.25rem;"></span>
-  <span class="nav-kw">FROM</span>
-  <span class="nav-id">Umar</span><span class="nav-op">.</span><span class="nav-id">Khan</span><span class="nav-op">;</span>
+  <span class="nav-brand">Umar Khan</span>
+  <span class="nav-kw nav-desktop">SELECT</span>
+  <a class="nav-link nav-desktop" href="#about">'about'</a><span class="nav-sep nav-desktop">,</span>
+  <a class="nav-link nav-desktop" href="#education">'education'</a><span class="nav-sep nav-desktop">,</span>
+  <a class="nav-link nav-desktop" href="#experience">'experience'</a><span class="nav-sep nav-desktop">,</span>
+  <a class="nav-link nav-desktop" href="#projects">'projects'</a><span class="nav-sep nav-desktop">,</span>
+  <a class="nav-link nav-desktop" href="#contact">'contact'</a>
+  <span class="nav-desktop" style="margin-left:0.25rem;"></span>
+  <span class="nav-kw nav-desktop">FROM</span>
+  <span class="nav-id nav-desktop">Umar</span><span class="nav-op nav-desktop">.</span><span class="nav-id nav-desktop">Khan</span><span class="nav-op nav-desktop">;</span>
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
 </nav>
+
+<!-- ── MOBILE DRAWER ──────────────────────────────── -->
+<div id="nav-drawer">
+  <button class="nav-drawer-close" id="nav-drawer-close" aria-label="Close menu">✕</button>
+  <a class="nav-drawer-link" href="#about">'about'</a>
+  <a class="nav-drawer-link" href="#education">'education'</a>
+  <a class="nav-drawer-link" href="#experience">'experience'</a>
+  <a class="nav-drawer-link" href="#projects">'projects'</a>
+  <a class="nav-drawer-link" href="#contact">'contact'</a>
+</div>
 
 <!-- ── HERO ────────────────────────────────────────── -->
 <section id="hero">
@@ -1081,6 +1151,23 @@ const CONFIG = {
       });
     }, { threshold: 0.3 }).observe(el);
   });
+})();
+
+
+// ════════════════════════════════════════════════════════════
+//  MOBILE HAMBURGER MENU
+// ════════════════════════════════════════════════════════════
+(function () {
+  const drawer  = document.getElementById('nav-drawer');
+  const open    = document.getElementById('nav-hamburger');
+  const close   = document.getElementById('nav-drawer-close');
+
+  function openDrawer()  { drawer.classList.add('open');    document.body.style.overflow = 'hidden'; }
+  function closeDrawer() { drawer.classList.remove('open'); document.body.style.overflow = ''; }
+
+  open.addEventListener('click', openDrawer);
+  close.addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('.nav-drawer-link').forEach(l => l.addEventListener('click', closeDrawer));
 })();
 
 
