@@ -124,10 +124,16 @@
     }
     #hero-slot a {
       color: var(--green);
-      text-decoration: none;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: rgba(152,195,121,0.5);
+      text-underline-offset: 4px;
       cursor: pointer;
     }
-    #hero-slot a:hover { color: var(--teal); }
+    #hero-slot a:hover {
+      color: var(--teal);
+      text-decoration-color: rgba(79,209,197,0.6);
+    }
 
     #slot-dropdown {
       position: absolute;
