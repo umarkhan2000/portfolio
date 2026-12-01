@@ -331,30 +331,43 @@
     .skill-pill:hover { border-color: var(--teal); color: var(--teal); }
 
     /* ── EXPERIENCE ────────────────────────────────── */
-    .timeline { padding-left: 1.5rem; position: relative; }
+    .timeline { position: relative; }
     .timeline::before {
       content: '';
       position: absolute;
-      left: 0; top: 10px; bottom: 10px;
+      left: 23px; top: 10px; bottom: 10px;
       width: 1px;
       background: var(--border);
     }
     .tl-item {
       position: relative;
-      padding-left: 2rem;
-      margin-bottom: 3.5rem;
+      padding-left: 68px;
+      margin-bottom: 3rem;
+      min-height: 46px;
     }
     .tl-item:last-child { margin-bottom: 0; }
-    .tl-item::before {
-      content: '';
+    .tl-logo {
       position: absolute;
-      left: -1.96rem;
-      top: 5px;
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      background: var(--teal);
+      left: 0; top: 0;
+      width: 46px; height: 46px;
+      background: #fff;
+      border-radius: 9px;
+      padding: 6px;
       border: 2px solid var(--bg);
-      box-shadow: 0 0 0 2px var(--teal);
+      box-shadow: 0 0 0 1px var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .tl-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .tl-logo-mono {
+      background: var(--panel2);
+      color: var(--teal);
+      font-family: var(--heading);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
     }
     .tl-date { font-family: var(--mono); font-size: 0.76rem; color: var(--teal); margin-bottom: 0.35rem; }
     .tl-title { font-family: var(--heading); font-size: 1.15rem; font-weight: 600; margin-bottom: 0.15rem; }
@@ -838,48 +851,56 @@ const CONFIG = {
 
   experience: [
     {
+      logo:    'autotrader',
       title:   'Data Scientist Analyst',
       company: 'AutoTrader',
       period:  'Oct 2026 - Present',
       tech:    ['Python', 'SQL', 'Machine Learning', 'Data Science', 'A/B Testing']
     },
     {
+      logo:    'cohere',
       title:   'Data Scientist, Data Annotation Specialist',
       company: 'Cohere',
       period:  'Sep 2026 - Present',
       tech:    ['LLMs', 'NLP', 'Data Annotation', 'RLHF', 'Python']
     },
     {
+      logo:    'prebuildiq',
       title:   'Founder & CEO',
       company: 'PreBuildIQ',
       period:  'Apr 2026 - Present',
       tech:    ['Startup', 'Product Strategy', 'FastAPI', 'PostGIS', 'Azure', 'GIS']
     },
     {
+      logo:    'td',
       title:   'Data Scientist II',
       company: 'TD Bank, Enterprise Digital Analytics',
       period:  'Dec 2025 - Oct 2026',
       tech:    ['Databricks', 'PySpark', 'SQL', 'Power BI', 'Azure Data Factory', 'Azure Synapse', 'MLOps']
     },
     {
+      logo:    'td',
       title:   'Senior Business Intelligence Analyst',
       company: 'TD Bank, Wealth',
       period:  'Jul 2024 - Dec 2025',
       tech:    ['Databricks', 'PySpark', 'SQL', 'Tableau', 'Azure DevOps', 'Azure Data Lake', 'Unity Catalog']
     },
     {
+      logo:    'td',
       title:   'Business Intelligence & Reporting Analyst III',
       company: 'TD Bank, Wealth',
       period:  'Sep 2022 - Jul 2024',
       tech:    ['PySpark', 'PowerShell', 'Hadoop', 'SQL', 'Databricks', 'Azure Synapse', 'ADF']
     },
     {
+      logo:    'td',
       title:   'Data Science & Analytics Intern',
       company: 'TD Bank, Canadian Personal Banking',
       period:  'Sep 2021 - Apr 2022',
       tech:    ['Python', 'SQL', 'scikit-learn', 'K-Means Clustering', 'Market Basket Analysis']
     },
     {
+      logo:    'tds',
       title:   'Author',
       company: 'Towards Data Science',
       period:  '2022 - Present',
@@ -892,6 +913,7 @@ const CONFIG = {
       tech:    ['Statistics', 'Calculus', 'Linear Algebra', 'Academic Instruction']
     },
     {
+      logo:    'htv',
       title:   'Logistics & Marketing Coordinator',
       company: 'Hack the Valley',
       period:  '2020 - 2022',
@@ -1273,8 +1295,23 @@ const CONFIG = {
 //  RENDER: EXPERIENCE
 // ════════════════════════════════════════════════════════════
 (function () {
+  const EXP_LOGOS = {
+    autotrader: 'img/autotrader_logo.png',
+    cohere:     'img/cohere_logo.png',
+    prebuildiq: 'img/prebuildiq_logo.png',
+    td:         'img/td_logo.png',
+    tds:        'img/tds_logo.png',
+    htv:        'img/htv_logo.png'
+  };
+  const mono = c => c.replace(/[^A-Za-z ]/g, '').split(/\s+/).filter(Boolean)
+                     .slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const logoCell = e => (e.logo && EXP_LOGOS[e.logo])
+    ? `<div class="tl-logo"><img src="${EXP_LOGOS[e.logo]}" alt="${e.company} logo" loading="lazy"></div>`
+    : `<div class="tl-logo tl-logo-mono">${mono(e.company)}</div>`;
+
   document.getElementById('timeline').innerHTML = CONFIG.experience.map(e => `
     <div class="tl-item">
+      ${logoCell(e)}
       <div class="tl-date">${e.period}</div>
       <div class="tl-title">${e.title}</div>
       <div class="tl-company">${e.company}</div>
